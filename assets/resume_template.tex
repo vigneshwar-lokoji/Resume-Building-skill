@@ -1,0 +1,186 @@
+%-------------------------
+% Resume in Latex
+% Based off of: Jake's Resume Template (jake-gut)
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+% Adjust margins
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.9in}
+\addtolength{\textheight}{1.9in}
+
+\urlstyle{same}
+
+\raggedbottom
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, itemsep=0pt, topsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Vigneshwar Lokoji} \\ \vspace{1pt}
+    \small Newtown, PA (Open to Relocation / Hybrid) $|$ +1 361-696-1211 $|$ \href{mailto:lokojivigneshwar@gmail.com}{\underline{lokojivigneshwar@gmail.com}}
+\end{center}
+\vspace{-22pt}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{Financial and data analyst with an M.S. in Data Science and 5+ years translating complex financial and operational data into clear, actionable insights for leadership. Experienced reviewing and validating financial records, building reports and dashboards in Power BI and advanced Excel, monitoring key metrics, and identifying trends to improve accuracy, cost, and process performance. Strong analytical, mathematical, and communication skills, with a track record of partnering across teams to support reporting accuracy and informed decision-making. Eager to apply this reporting and analytics strength to hospital billing and revenue-cycle data, and to build healthcare-specific expertise quickly.}
+\vspace{-14pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Skills}
+\small{
+\textbf{Reporting \& Analytics}: Advanced Microsoft Excel, Power BI, Tableau, SQL, Financial \& Operational Reporting, Dashboards, KPI \& Metric Monitoring \\ \vspace{2pt}
+\textbf{Analysis}: Trend \& Variance Analysis, Data Validation \& Quality Assurance, Revenue \& Cost Analysis, Reconciliation, Mathematical \& Statistical Analysis \\ \vspace{2pt}
+\textbf{Tools \& Systems}: Microsoft Office Suite, Automated Patient/Account Reporting Systems, SQL Databases, Python, R \\ \vspace{2pt}
+\textbf{Professional}: Translating Data for Leadership, Written \& Oral Communication, Problem-Solving, Organization, Cross-Team Collaboration, Confidentiality
+}
+\vspace{-12pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Financial / Data Analyst}{Feb 2021 -- Dec 2021}
+      {First American Title Insurance Company}{Hyderabad, TG}
+      \resumeItemListStart
+        \resumeItem{Reviewed and validated financial and operational records for accuracy, reconciling discrepancies and flagging exceptions to strengthen the reliability of financial reporting.}
+        \resumeItem{Built \textbf{Power BI} reports and advanced \textbf{Excel} models tracking transaction volume, quality, and processing costs, and translated the results into clear summaries for business stakeholders.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Data / Operations Analyst}{Jan 2022 -- Jan 2024}
+      {Tata Consultancy Services (TCS)}{Hyderabad, TG}
+      \resumeItemListStart
+        \resumeItem{Monitored key metrics across \textasciitilde79,000 records in automated accounting/reporting systems, identifying trends and inefficiencies and recommending changes that cut manual effort from 38\% to \textbf{2\%}.}
+        \resumeItem{Performed data validation and quality-assurance checks to ensure reporting accuracy, and presented performance results that supported a renewed 10-year client contract.}
+        \resumeItem{Documented procedures and translated technical analysis into accessible guidance for technical and non-technical audiences, partnering across teams on multiple timelines.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Graduate Data Analyst}{Aug 2024 -- May 2026}
+      {Texas A\&M University -- Corpus Christi}{Corpus Christi, TX}
+      \resumeItemListStart
+        \resumeItem{Analyzed operational and financial data for 8,000+ users, identifying a cost driver and recommending a change that delivered \textbf{\$29,000} in annual savings.}
+        \resumeItem{Built dashboards and statistical models tracking performance and long-range trends, presenting actionable insights to faculty and senior leadership.}
+        \resumeItem{Consolidated incomplete data from multiple sources into analysis-ready datasets, applying validation checks to ensure accuracy before reporting.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------PROJECTS-----------
+\section{Analytics Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{Revenue \& Cost Monitoring Dashboard} $|$ \emph{Power BI, SQL, Excel}}{}
+          \resumeItemListStart
+            \resumeItem{Built an interactive dashboard consolidating revenue and cost data from multiple sources, surfacing trends, variances, and outliers so leadership could monitor performance and act on reporting exceptions.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Data Validation \& Reconciliation Toolkit} $|$ \emph{Python, SQL, Excel}}{}
+          \resumeItemListStart
+            \resumeItem{Automated quality-assurance checks that reconciled high-volume transaction records against source systems, flagging discrepancies to improve reporting accuracy and data integrity.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\textbf{Payer / Volume Trend \& Variance Analysis} $|$ \emph{SQL, Excel}}{}
+          \resumeItemListStart
+            \resumeItem{Analyzed volume and cost data segmented by category to surface period-over-period variances and outliers, producing concise summaries that translated complex trends into clear recommendations for leadership.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Texas A\&M University -- Corpus Christi}{Corpus Christi, TX}
+      {Master of Science in Data Science, CGPA: 3.8}{May 2026}
+    \resumeSubheading
+      {Osmania University}{Hyderabad, TG}
+      {B.Sc. in Mathematics, Computer Science \& Electronics, CGPA: 3.3}{2020}
+  \resumeSubHeadingListEnd
+\vspace{-16pt}
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+\small{
+Google Advanced Data Analytics Professional $|$ Data Visualization: Power BI \& Tableau $|$ AWS Certified AI Practitioner
+}
+
+\end{document}
