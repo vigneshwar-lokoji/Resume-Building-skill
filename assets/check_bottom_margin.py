@@ -14,8 +14,8 @@ USAGE
     python3 check_bottom_margin.py <resume.pdf>
 
 CLASSIFICATION (calibrated against real builds on this US-Letter template)
-    gap < 0.30in   -> TOO_TIGHT : last line hugs the edge. Trim ONE Summary line, recompile.
-    gap > 0.90in   -> LOOSE     : too much empty space. Elaborate a bullet / add a project.
+    gap < 0.25in   -> TOO_TIGHT : last line hugs the edge. Trim ONE Summary line, recompile.
+    gap > 0.30in   -> LOOSE     : too much empty space. Elaborate a bullet / add a project.
     otherwise      -> OK        : packed but with a clean, visible margin below the last line.
 
 EXIT CODES
@@ -33,8 +33,8 @@ import glob
 DPI = 150
 INK_LEVEL = 128            # pixel < this (0=black) counts as ink
 ROW_INK_MIN = 5            # dark px in a sampled row to call it a text row
-TIGHT_IN = 0.30           # below this gap -> too tight
-LOOSE_IN = 0.90           # above this gap -> too loose
+TIGHT_IN = 0.25           # below this gap -> too tight
+LOOSE_IN = 0.30           # above this gap -> too loose
 
 
 def main():

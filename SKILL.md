@@ -67,9 +67,17 @@ relevant than the summary. Read ALL of these before selecting bullets:
 | Mathematics / High School / College Math Teacher, TA, Instructor | `Teaching Academic Experience.md` |
 | Cross-functional / hybrid (e.g. "Analytics Engineer", "Data Analyst with ML") | Mix bullets from the most relevant 2 files |
 
-Use the primary file's bullets for the lead role at each employer. Cross-reference the others
-only for additive context (e.g. for a Data Scientist JD, the primary is `Data Science Experience.md`,
-but you can pull supporting tools from the Engineering or Analytics files if the JD calls for them).
+**FRUIT-BOWL SOURCING RULE (user-confirmed 2026-07-22 — supersedes any "do not mix" notes
+inside individual track files):** the candidate genuinely worked multiple roles at every employer,
+so ALL track files are true and freely mixable. The primary file sets each role's title and lead
+bullets, but bullets are sourced **requirement-by-requirement**: walk the JD's required/preferred
+list and for EACH requirement pull the single strongest genuine bullet from ANY track file, placed
+at the employer where it happened. Example: an AI/ML Engineer JD that also wants CI/CD ownership →
+SageMaker/LSTM bullets from `Data Science Experience.md` PLUS the GitHub Actions + CodePipeline
+CI/CD bullet from `Software Engineering Experience.md`, both at TCS. Constraints that still apply:
+the time-defensibility table, the domain-consistency rule, canonical titles/dates, and ONE coherent
+blended role title per employer (e.g. "Data Scientist / ML Engineer" — never two separate entries
+for the same tenure).
 
 Key details frequently missed when NOT reading source files:
 - **FAI (Analytics/Engineering track)**: Power BI dashboards; Python extraction scripts;
@@ -132,7 +140,45 @@ Quantified wins to reuse (true): $29,000 annual savings (TAMU); manual effort 38
 
 ---
 
+## STEP 1.5 — RECRUITER REJECTION PRE-PASS (mandatory — run BEFORE writing any resume content)
+
+Spawn a recruiter-critic agent via the Agent tool (`subagent_type: general-purpose`,
+user-sanctioned 2026-07-22; run the same analysis inline only if agent spawning is unavailable).
+The prompt must be self-contained and include (a) the FULL JD text and (b) a condensed candidate
+fact sheet (titles, employers, dates, degree, relevant tool list, quantified wins for this role
+family — pulled from the track files in Step 1). Instruct the agent to act as the hiring company's
+recruiter AND their AI resume analyzer, and return:
+
+1. **Top rejection reasons** — the 5 most likely reasons this candidate gets screened out for THIS
+   role (missing must-haves, title mismatch, seniority signal, domain gap, weak keyword presence).
+2. **REQUIRED-keyword checklist** — exact JD phrasing, including BOTH acronym and spelled-out
+   forms where they differ (e.g. "NLP" + "Natural Language Processing").
+3. **PREFERRED-keyword list** — same format.
+4. **7-second verdict** — what must be visible in the top third of page 1 for a recruiter to keep reading.
+5. **Raw match score (0–100)** — how the unmodified profile scores against the JD.
+
+Then build the resume specifically to **neutralize every fixable rejection reason** — honestly
+(reframe and fruit-bowl-mix real experience; NEVER fabricate). Rejection reasons that cannot be
+fixed honestly (hard gates, missing domain years) go into the Step 0 honesty flag / report-back.
+
+---
+
 ## STEP 2 — Tailor the content to the JD
+
+### 7-SECOND / TOP-THIRD RULE (mandatory)
+
+A recruiter decides in ~7 seconds. Exactly four slots are visible in that scan — each must carry
+the strongest JD-matching material:
+
+1. **Summary sentence 1** opens with the JD's exact title + years + top 2 required skills
+   ("Machine Learning Engineer with 6+ years in Python and MLOps...") — nothing generic.
+2. **Skills line 1** = the JD's "required" tools verbatim, in the JD's own order of emphasis.
+3. **Lead employer's bullet 1** = the single strongest quantified win matching the JD's #1
+   responsibility.
+4. **Role titles** echo the target title at every employer where defensible.
+
+Key terms appear with BOTH forms on first use where the JD or ATS might search either
+(acronym + long form). After first use, the short form is fine.
 
 - Mirror the JD's EXACT keywords and phrasing in Summary, Skills, and bullets.
 - Reposition the job TITLE and the candidate's role titles to echo the target role.
@@ -230,6 +276,27 @@ experience, remind the user to be ready in the interview to discuss those bullet
 happened in the job context — who the stakeholder was, who else was on the team, what the
 manager said. The technical answers are real; only the framing needs rehearsal.
 
+**Domain-consistent project folding (MANDATORY — user-confirmed):** When folding project work
+into an employer's bullets, the project must be **domain-consistent with that employer**.
+Mismatched domain framing reads as a confused resume and a recruiter will flag it.
+
+- TAMU (education / academic institution) → fold projects with education, student, retention,
+  research, mentorship, or general data-platform angles (e.g. Canvas LMS API + 37% retention,
+  Duo Mobile $29K savings analysis, deep-learning research, SAR thesis).
+  DO NOT fold finance/market-forecast (Walmart-FRED), insurance NLP, or supply-chain ML at TAMU.
+- TCS / Owens Corning (consulting / manufacturing) → supply chain, operations, automation,
+  cross-team liaison, MLOps / SageMaker, A/B testing, anomaly detection. SAFE to fold finance-
+  adjacent forecasting if framed as operational/cost forecasting.
+- FAI (title insurance / financial services) → financial reporting, transaction analytics,
+  underwriting NLP, vendor data validation. Walmart-FRED forecasting CAN fit here as
+  finance-adjacent work; Bayesian inference CAN fit as risk modeling.
+- Salwin (early career SWE/data intern) → keep light, foundational. Don't claim heavy ML or
+  AI agent work here.
+
+If a JD needs a specific story (e.g. "market forecast modeling") but the only employer where
+that fits domain-wise is FAI, use FAI as the home for that bullet — don't force it into TAMU
+just because TAMU is the most recent role. Pick the home by *credibility*, not by recency.
+
 ---
 
 ## STEP 3 — Build, compile, VERIFY, FILL, deliver
@@ -266,8 +333,23 @@ the exact preamble & custom commands). Format rules:
     right column (dates, locations, "Expected ..." labels) reach the right margin rule cleanly.
   - The shipped `assets/resume_template.tex` already encodes both fixes — copy it verbatim and do
     NOT reintroduce `0.15in`/`0.97\textwidth`.
+- **BULLET LINE-FILL RULE (mandatory — check in rendered PNG):**
+  When a bullet's text perfectly fills exactly N lines at 100% width (both lines flush to the
+  right margin), LaTeX renders a phantom empty line below it — wasting vertical space and
+  looking odd. For every bullet, ensure ONE of:
+  - **Line 2 (or last line) is 80–90% full** — trim a few words so the final line doesn't
+    hit the right margin.
+  - **Push to N+1 lines** — add a few words so the text naturally wraps to an additional
+    partial line.
+  Never leave a bullet where the last line is 100% full. Check this visually in the rendered
+  PNG during the density-check loop (Step 3/Step 4).
 
-Pipeline (run inside `Outputs/text files/`):
+Pipeline (run inside `Outputs/text files/YYYY-MM-DD/`):
+0. **KEYWORD AUDIT (deterministic, before first compile):** grep the `.tex` case-insensitively for
+   EVERY keyword on the Step 1.5 REQUIRED checklist (both acronym and long forms count as a hit).
+   Target: **100% of required keywords present** (or explicitly flagged as unfixable in the
+   honesty report) and **≥70% of preferred**. If a required keyword is missing, fruit-bowl-source
+   a genuine bullet or Skills entry that carries it BEFORE compiling. Do not proceed with gaps.
 1. `pdflatex -interaction=nonstopmode <File>.tex`
 2. Confirm `pdfinfo <File>.pdf | grep Pages` == `Pages: 1`.
 3. `pdftoppm -png -r 110 <File>.pdf preview` then **Read the PNG** to inspect layout.
@@ -317,8 +399,10 @@ Pipeline (run inside `Outputs/text files/`):
      prints `OK`. The Summary is the safe shock-absorber: trim it before touching bullets or projects.
      Note: trimming a few words often does NOT drop a wrapped line (the measured gap stays the same) —
      cut a full line's worth of words (≈10–15) so an entire wrapped line collapses.
-5. Move the PDF: resume → `Outputs/Resume/`, cover letter → `Outputs/cover letter/`.
-6. Delete build artifacts (.aux .log .out .png) from `text files/`.
+5. Move the PDF: resume → `Outputs/Resume/YYYY-MM-DD/` (YYYY-MM-DD = the resume's CREATION date;
+   if the dated folder doesn't exist yet, create it), cover letter (only if requested) →
+   `Outputs/cover letter/YYYY-MM-DD/`.
+6. Delete build artifacts (.aux .log .out .png) from `Outputs/text files/YYYY-MM-DD/`.
 7. **RECORD IN TRACKING CSV (mandatory).** After moving the resume PDF, write its absolute
    path into `Job_Hunt/Job_Matches.csv` in the `resume_path` column of the matching row
    (match by company/title/url). Columns order:
@@ -332,12 +416,14 @@ Pipeline (run inside `Outputs/text files/`):
 ## STEP 4 — Output folder structure (STRICT, user-confirmed)
 
 Base: `/home/vigneshwar-lokoji/Asus/asus/final folder/hunt/Job_Hunt/Outputs/`
-- `Resume/`       → final resume PDFs ONLY.
-- `cover letter/` → final cover-letter PDFs ONLY.
-- `text files/`   → ALL `.tex` (resume AND cover letter), ALL `.md` notes, ALL `.txt`
+- `Resume/YYYY-MM-DD/`       → final resume PDFs ONLY, foldered by creation date — create the
+  dated folder if missing. (User instruction 2026-07-22; supersedes the old `gemini resume/`
+  destination — do NOT save new resumes there.)
+- `cover letter/YYYY-MM-DD/` → final cover-letter PDFs ONLY.
+- `text files/YYYY-MM-DD/`   → ALL `.tex` (resume AND cover letter), ALL `.md` notes, ALL `.txt`
   (pasteable cover-letter text, Q&A answers). The user considers `.tex` a "text file".
-- `email/`        → recruiter/application email replies & Q&A as `.txt`.
-- Keep the Outputs root clean. Compile in `text files/`, then move the PDF out.
+- `email/YYYY-MM-DD/`        → recruiter/application email replies & Q&A as `.txt`.
+- Keep the Outputs root clean. Compile in `text files/YYYY-MM-DD/`, then move the PDF out.
 
 Naming: `<Company_or_Role>_Resume.tex/pdf`, `<...>_CoverLetter.tex/pdf`.
 
@@ -347,13 +433,13 @@ Naming: `<Company_or_Role>_Resume.tex/pdf`, `<...>_CoverLetter.tex/pdf`.
 
 **WHEN A RESUME IS CREATED (no explanation mode — user-confirmed preference):**
 - State only the file path and a one-line confirmation (e.g. "0.447in OK, one page").
+- Add ONE line of screening metrics: required-keyword coverage and the recruiter-critic's raw vs.
+  post-build match estimate (e.g. "Keywords 14/14 required, 8/10 preferred; critic score 71 → 93").
+  Any required keyword honestly unfillable is named here — nothing else.
 - Do NOT explain how the resume was tailored, do NOT include JD-to-bullet mapping tables, do NOT
   offer interview prep.
-- **ALWAYS also build a matching cover letter by default** (user-confirmed preference). Generate
-  the cover letter in the same turn as the resume, compile it, render the PNG, move to
-  `Outputs/cover letter/`, and confirm with a one-line path. Stop only when the user explicitly
-  says "no cover letter" or "skip the cover letter" — that mode persists until they ask for
-  cover letters again.
+- **Cover letters ONLY on explicit request** (user instruction 2026-07-22 — reverses the earlier
+  build-by-default rule). Do NOT build a cover letter unless the user asks for one in that turn.
 - This mode applies to standard resume builds. The user does NOT want the walkthrough after each build.
 
 **WHEN A RESUME IS NOT CREATED (skip / honesty flag mode):**
